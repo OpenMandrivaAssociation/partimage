@@ -60,10 +60,10 @@ diff -p -up partimage-0.6.7/src/client/gui_text.cpp.splash partimage-0.6.7/src/c
 +      // also putting the terminal in noncanonical mode
 +
 +      fcntl(0, F_SETFL, fcntl(0, F_GETFL) | O_NONBLOCK);
-+      ioctl(0, TCGETS, &oldT); 
++      tcgetattr(0, &oldT);
 +      newT = oldT;
-+      newT.c_lflag &= ~(ECHO | ICANON); 
-+      ioctl(0, TCSETS, &newT);
++      newT.c_lflag &= ~(ECHO | ICANON);
++      tcsetattr(0, TCSANOW, &newT);
 +
 +      fscanf(stdin, "%c", &c);
 +
@@ -72,7 +72,7 @@ diff -p -up partimage-0.6.7/src/client/gui_text.cpp.splash partimage-0.6.7/src/c
 +        fprintf(splash, "silent\n");
 +      }
 +
-+      ioctl(0, TCSETS, &oldT);
++      tcsetattr(0, TCSANOW, &oldT);
 +    }
 +    fclose(splash);
 +  }
