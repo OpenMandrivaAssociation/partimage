@@ -1,7 +1,7 @@
 Summary:	Partition Image
 Name:		partimage
 Version:	0.6.9
-Release:	16
+Release:	17
 License:	GPLv2
 Group:		Archiving/Backup
 Url:		https://www.partimage.org/
@@ -148,11 +148,7 @@ if [ ! -d $dir ]; then
     install -d -o partimag $dir/data
 fi
 # now all you have to do is run partimaged -D --chroot /var/lib/partimage
-%_post_service partimaged
 %_create_ssl_certificate partimage -g partimag
-
-%preun
-%_preun_service partimaged
 
 %files -f %{name}.lang
 %doc BUGS AUTHORS ABOUT-NLS COPYING ChangeLog
